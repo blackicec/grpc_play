@@ -1,0 +1,36 @@
+syntax = "proto3";
+package proto;
+option java_package = "protobuf.org.data.harmonizer.proto";
+option java_outer_classname = "DataUpdateProto";
+
+enum ChangeType {
+  NEW = 0;
+  UPDATE = 1;
+  DELETE = 2;
+}
+
+/*
+ * The thought is for the data to be base64 encoded (if applicable) and
+ * the changeType is used to determine if the change is new, an update or delete
+ */
+message DataUpdateRequest {
+  string table_name = 1;
+  string row_id = 2;
+  string data = 3;
+  ChangeType change_type = 4;
+}
+
+message DataUpdateResponse {
+  string table_name = 1;
+  string row_id = 2;
+  bool success = 3;
+}
+
+service DataUpdateService {
+  rpc SendUpdateRequest(DataUpdateRequest) returns(DataUpdateResponse);
+
+  rpc ReceiveUpdateResponse(DataUpdateResponse) returns(DataUpdateResponse);
+
+  // Stream response test
+  rpc ReceiveUpdateResponses(DataUpdateResponse) returns(stream DataUpdateResponse);
+}

@@ -1,0 +1,21 @@
+syntax = "proto3";
+package proto;
+option java_package = "protobuf.org.data.harmonizer.proto";
+option java_outer_classname = "PingProto";
+
+/*
+ * The thought is for the each host machine to periodically check in to the main server
+ * Upon checking in, the main server will let the host machine know if there has been any changes since last check in
+ */
+message PingRequest {
+  string tenant_id = 1;
+}
+
+message PongResponse {
+  string tenant_id = 1;
+  bool synced = 2;
+}
+
+service PingService {
+  rpc Ping(PingRequest) returns(PongResponse);
+}
